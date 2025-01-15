@@ -18,9 +18,17 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
     private Point largestContourCenter = new Point(-1,-1);
     private double largestContourArea = 0.0;
 
-    private Scalar lowerHSV = new Scalar(90,100,50);
-    private Scalar upperHSV = new Scalar(150,255,255);
+    // The colors(HSV) the pipeline will be detecting (refer to readme about HSV)
+    private Scalar lowerHSV;
+    private Scalar upperHSV;
 
+    // Constructor is only to set the color ranges when initializing
+    public ColorDetectionPipeline(Scalar lowerHSV, Scalar upperHSV){
+        this.lowerHSV = lowerHSV;
+        this.upperHSV = upperHSV;
+    }
+
+    // Pipeline begin
     @Override
     public Mat processFrame(Mat input) {
         // Blur the input image to reduce noise and get a more accurate contour
@@ -79,9 +87,9 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
             Imgproc.putText(input, coordinateText, coordsOrigin, Imgproc.FONT_HERSHEY_SIMPLEX, 0.5, textColor, 2);
 
         } else {
+            // If nothing detected return point to default;
             largestContourCenter = new Point(-1, -1);
         }
-
 
         // Free Memory
         hsv.release();
@@ -91,14 +99,17 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
         return input;
     }
 
+    // Get the largest contour center as Point
     public Point getLargestContourCenter() {
         return largestContourCenter;
     }
 
+    // Get the largest contour area
     public double getLargestContourArea() {
         return largestContourArea;
     }
 
+    // Set the color range to detect
     public void setColorRange(Scalar lower, Scalar upper){
         this.lowerHSV = lower;
         this.upperHSV = upper;

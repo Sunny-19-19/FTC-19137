@@ -34,6 +34,7 @@ public class Scooper {
         wrist   = hardwareMap.get(Servo.class, "scooperWrist");
         spinner = hardwareMap.get(Servo.class, "scooperSpinner");
 
+        // Set the direction of the servos
         wrist.  setDirection(REVERSE);
         spinner.setDirection(REVERSE);
 
@@ -44,19 +45,22 @@ public class Scooper {
         lift.setMode(RUN_TO_POSITION);
         lift.setPower(Config.ARM_MAX_POWER);
 
+        // Set the position to Intake
         setArmPosition(ARM_RELEASE);
         setSpinnerPosition(SPINNER_STOP);
 
     }
 
+    // Sets the position of the Arm Lift and Wrist
     public void setArmPosition(ArmPosition armPos){
+
 
         switch (armPos){
             case ARM_INTAKE:
 
                 lift.setTargetPosition(Config.ARM_INTAKE_POS);
                 lift.setMode(RUN_TO_POSITION);
-                wrist.setPosition(0);
+                wrist.setPosition(Config.WRIST_INTAKE_POS);
 
                 armPosition = ARM_INTAKE;
 
@@ -66,18 +70,22 @@ public class Scooper {
 
                 lift.setTargetPosition(Config.ARM_RELEASE_POS);
                 lift.setMode(RUN_TO_POSITION);
-                wrist.setPosition(0.35);
+                wrist.setPosition(Config.WRIST_RELASE_POS);
 
                 armPosition = ARM_RELEASE;
 
                 break;
         }
-
-        lift.setMode(RUN_TO_POSITION);
     }
 
+
+    // Sets the position of the spinner
     public void setSpinnerPosition(SpinnerPosition spinnerPos){
 
+        // For Dual Mode GoBilda servos in continuous rotation mode
+        // Position 0 = LEFT;
+        // Position 0.5 = STOP;
+        // Position 1 = RIGHT;
         switch (spinnerPos){
             case SPINNER_INTAKE:
                 spinner.setPosition(0);
@@ -99,19 +107,23 @@ public class Scooper {
         }
     }
 
+    // Scooper telemetry
     public void addScooperTelemetry(Telemetry telemetry){
         telemetry.addData("Arm Position:    ", armPosition);
         telemetry.addData("Spinner Position:", spinnerPosition);
     }
 
+    // Arm position getter
     public ArmPosition getArmPosition(){
         return armPosition;
     }
 
+    // Spinner position getter
     public SpinnerPosition getSpinnerPosition(){
         return spinnerPosition;
     }
 
+    // Enums to keep track and set assembly position
     public enum SpinnerPosition{
         SPINNER_INTAKE,
         SPINNER_STOP,

@@ -9,8 +9,17 @@ import com.qualcomm.robotcore.hardware.Gamepad;
     right_bumper, I don't have to edit every single OpMode to make that change.
     Instead, I can instance this class in every OpMode and then have all the
     settings in one place.
-
     Also, Rumble only works with PS4/PS5/XBOX controllers, not with the F310.
+
+    CLASS INSTRUCTIONS
+
+    If you want to change what player controls a certain action
+    go to the command you want to change and change player1.[input] to player2.[input]
+
+    If you want to change the input for the command itself
+    go to the command and change player1.[CHANGE_THIS]
+
+    The list of Controller inputs is as follow:
 
  */
 
@@ -103,11 +112,14 @@ public class ControllerManager {
         return player1.right_trigger > 0.2;
     }
 
+
+    // When called, rumbles the controller to indicate control
     public void opModeInitRumble(){
         player1.runRumbleEffect(initRumble);
         player2.runRumbleEffect(initRumble);
     }
 
+    // When called, rumbles the controller to indicate End Game
     public void endGameRumble(){
         player1.runRumbleEffect(endGameRumble);
         player2.runRumbleEffect(endGameRumble);

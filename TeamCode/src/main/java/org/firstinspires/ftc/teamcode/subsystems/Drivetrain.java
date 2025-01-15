@@ -72,6 +72,7 @@ public class Drivetrain {
         turn   = turn   * Config.GLOBAL_SPEED_MULTIPLIER;
 
         // This is the standard mecanum wheels control system
+        // DO NOT MODIFY
         // Refer to readme (1.2)
         frontLeft. setPower(Range.clip(drive + strafe + turn, -1, 1));
         frontRight.setPower(Range.clip(drive - strafe - turn, -1, 1));

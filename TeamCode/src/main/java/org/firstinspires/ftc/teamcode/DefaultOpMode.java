@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.teamcode.subsystems.Elevator.ElevatorPosition.*;
+import static org.firstinspires.ftc.teamcode.subsystems.Elevator.TrayPosition.*;
 import static org.firstinspires.ftc.teamcode.subsystems.Scooper.ArmPosition.*;
 import static org.firstinspires.ftc.teamcode.subsystems.Scooper.SpinnerPosition.*;
 
@@ -19,7 +21,7 @@ public class DefaultOpMode extends LinearOpMode {
     // Declare Objects and variables
     Drivetrain drivetrain;
     Scooper scooper;
-    //Elevator elevator;
+    Elevator elevator;
     ControllerManager controllerManager;
     ElapsedTime timer; // The timer has no real significance other than showing the time
 
@@ -32,7 +34,7 @@ public class DefaultOpMode extends LinearOpMode {
 
         scooper = new Scooper(hardwareMap);
 
-        //elevator = new Elevator(hardwareMap);
+        elevator = new Elevator(hardwareMap);
 
         controllerManager = new ControllerManager(gamepad1, gamepad2);
         timer = new ElapsedTime();
@@ -40,9 +42,7 @@ public class DefaultOpMode extends LinearOpMode {
         // Strafe Dead Zone
         double strafeDeadZone = Config.STRAFE_DEADZONE;
 
-        // Smoothing Variables
-        // dx and scale must add up to 1 or weird things start happening
-        // The smaller dx is the slower the system adapts (floaty movement)
+        // Drivetrain motion smoothing variables
         double dxd = Config.DX_DRIVE;
         double dxs = Config.DX_STRAFE;
         double dxt = Config.DX_TURN;
@@ -59,12 +59,10 @@ public class DefaultOpMode extends LinearOpMode {
         // End game warning
         boolean endGameWarning = false;
 
-
-        //-- INIT TELEMETRY --//
+        //-- TELEMETRY --//
         telemetry.addData("Hey Griffs, It's me, [ROBOT_NAME]", "");
         telemetry.addData("Status", "Initialized");
         telemetry.update();
-        //-- TELEMETRY END--//
 
 
         // Wait for the User to press Play in the DriverHub
@@ -157,7 +155,7 @@ public class DefaultOpMode extends LinearOpMode {
                 scooper.setSpinnerPosition(SPINNER_STOP);
             }
 
-            /*
+
             //-- ELEVATOR --//
             if (controllerManager.elevator_high())
             {
@@ -182,7 +180,6 @@ public class DefaultOpMode extends LinearOpMode {
             {
                 elevator.setTrayPosition(TRAY_RELEASE);
             }
-            */
 
 
             //-- TELEMETRY --//

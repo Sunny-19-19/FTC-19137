@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.opencv.core.Point;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraFactory;
 import org.openftc.easyopencv.OpenCvPipeline;
@@ -41,11 +42,19 @@ public class VisionManager {
         });
     }
 
+    // Add Vision telemetry
     public void addVisionTelemetry(Telemetry telemetry){
 
         telemetry.addData("FPS", webcam.getCurrentPipelineMaxFps());
         telemetry.addData("PipelineMs",webcam.getPipelineTimeMs());
         telemetry.addData("Overhead", webcam.getOverheadTimeMs());
 
+        if(pipeline instanceof ColorDetectionPipeline){
+            ColorDetectionPipeline colorDetectionPipeline = (ColorDetectionPipeline) pipeline;
+            Point contourCenter = colorDetectionPipeline.getLargestContourCenter();
+            telemetry.addData("X", contourCenter.x);
+            telemetry.addData("Y", contourCenter.y);
+            telemetry.addData("Area", colorDetectionPipeline.getLargestContourArea());
+        }
     }
 }
