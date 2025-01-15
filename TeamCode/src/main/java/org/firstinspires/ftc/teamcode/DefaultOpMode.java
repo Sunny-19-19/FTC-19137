@@ -7,6 +7,7 @@ import static org.firstinspires.ftc.teamcode.subsystems.Scooper.SpinnerPosition.
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.config.Config;
@@ -22,6 +23,8 @@ public class DefaultOpMode extends LinearOpMode {
     Drivetrain drivetrain;
     Scooper scooper;
     Elevator elevator;
+    //DcMotor elevatorLeft;
+
     ControllerManager controllerManager;
     ElapsedTime timer; // The timer has no real significance other than showing the time
 
@@ -32,9 +35,9 @@ public class DefaultOpMode extends LinearOpMode {
         drivetrain = new Drivetrain(hardwareMap);
         drivetrain.initOpMode();
 
-        scooper = new Scooper(hardwareMap);
-
         elevator = new Elevator(hardwareMap);
+
+        scooper = new Scooper(hardwareMap);
 
         controllerManager = new ControllerManager(gamepad1, gamepad2);
         timer = new ElapsedTime();
@@ -170,14 +173,11 @@ public class DefaultOpMode extends LinearOpMode {
                 elevator.setElevatorPosition(ELEVATOR_LOW);
             }
 
-
             //-- TRAY --//
-            if (controllerManager.tray_intake())
-            {
+            if(controllerManager.tray_intake()){
                 elevator.setTrayPosition(TRAY_INTAKE);
             }
-            else if (controllerManager.tray_release())
-            {
+            else if(controllerManager.tray_release()){
                 elevator.setTrayPosition(TRAY_RELEASE);
             }
 
@@ -193,6 +193,7 @@ public class DefaultOpMode extends LinearOpMode {
 
             drivetrain.addGyroTelemetry(telemetry);
             scooper.addScooperTelemetry(telemetry);
+            elevator.addElevatorTelemetry(telemetry);
 
             telemetry.update();
 

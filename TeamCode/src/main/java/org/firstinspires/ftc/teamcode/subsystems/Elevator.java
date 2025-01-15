@@ -15,51 +15,60 @@ public class Elevator {
 
     //cheeseburger
 
-    private final DcMotor elevator1;
-    private final DcMotor elevator2;
+    private final DcMotor elevatorLeft;
+    private final DcMotor elevatorRight;
     private final Servo elevatorServo;
     private ElevatorPosition currentElevatorPosition = ELEVATOR_LOW;
 
     private TrayPosition currentTrayPosition = TRAY_INTAKE;
 
     public Elevator (HardwareMap hardwareMap) {
-        elevator1 = hardwareMap.get(DcMotor.class, "elevator1");
-        elevator2 = hardwareMap.get(DcMotor.class, "elevator2");
+        elevatorLeft = hardwareMap.get(DcMotor.class, "elevatorLeft");
+        elevatorRight = hardwareMap.get(DcMotor.class, "elevatorRight");
         elevatorServo = hardwareMap.get(Servo.class, "elevatorServo");
 
-        elevator1.setDirection(DcMotor.Direction.FORWARD);
-        elevator2.setDirection(DcMotor.Direction.FORWARD);
+        elevatorLeft.setDirection(DcMotor.Direction.REVERSE);
+        elevatorRight.setDirection(DcMotor.Direction.REVERSE);
         elevatorServo.setDirection(Servo.Direction.FORWARD);
 
-        elevator1.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        elevator2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        elevatorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        elevatorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        elevator1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        elevator2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        elevatorLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        elevatorRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        elevator1.setTargetPosition(Config.ELEVATOR_LOW);
-        elevator2.setTargetPosition(Config.ELEVATOR_LOW);
+        elevatorLeft.setTargetPosition(Config.ELEVATOR_LOW);
+        elevatorRight.setTargetPosition(Config.ELEVATOR_LOW);
 
-        elevator1.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        elevator2.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        elevatorLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        elevatorRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        elevatorLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        elevatorRight.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+
+        elevatorLeft.setPower(0.8);
+        elevatorRight.setPower(0.8);
     }
 
     public void setElevatorPosition(ElevatorPosition epos) {
         switch (epos) {
             case ELEVATOR_LOW: {
-                elevator1.setTargetPosition(Config.ELEVATOR_LOW);
-                elevator2.setTargetPosition(Config.ELEVATOR_LOW);
+                elevatorLeft.setTargetPosition(Config.ELEVATOR_LOW);
+                elevatorRight.setTargetPosition(Config.ELEVATOR_LOW);
                 currentElevatorPosition = ELEVATOR_LOW;
+                break;
             }
             case ELEVATOR_MID: {
-                elevator1.setTargetPosition(Config.ELEVATOR_MID);
-                elevator2.setTargetPosition(Config.ELEVATOR_MID);
+                elevatorLeft.setTargetPosition(Config.ELEVATOR_MID);
+                elevatorRight.setTargetPosition(Config.ELEVATOR_MID);
                 currentElevatorPosition = ELEVATOR_MID;
+                break;
             }
             case ELEVATOR_HIGH: {
-                elevator1.setTargetPosition(Config.ELEVATOR_HIGH);
-                elevator2.setTargetPosition(Config.ELEVATOR_HIGH);
+                elevatorLeft.setTargetPosition(Config.ELEVATOR_HIGH);
+                elevatorRight.setTargetPosition(Config.ELEVATOR_HIGH);
                 currentElevatorPosition = ELEVATOR_HIGH;
+                break;
             }
         }
     }
