@@ -76,8 +76,8 @@ public class ControllerManager {
     }
 
     // TRAY CONTROLS
-    public boolean tray_intake(){return player1.left_bumper;}
-    public boolean tray_release(){return player1.left_bumper;}
+    public boolean tray_intake(){return player1.dpad_right;}
+    public boolean tray_release(){return player1.dpad_left;}
 
     // DRIVETRAIN CONTROLS
     public float drive(){
@@ -88,20 +88,6 @@ public class ControllerManager {
     }
     public float turn(){
         return player1.right_stick_x;
-    }
-
-    // ORIENTATION
-    public boolean face_front(){
-        return player1.dpad_up;
-    }
-    public boolean face_backward(){
-        return player1.dpad_down;
-    }
-    public boolean face_left(){
-        return player1.dpad_left;
-    }
-    public boolean face_right(){
-        return player1.dpad_right;
     }
 
     // MISC

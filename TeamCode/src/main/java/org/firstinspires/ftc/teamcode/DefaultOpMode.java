@@ -7,7 +7,6 @@ import static org.firstinspires.ftc.teamcode.subsystems.Scooper.SpinnerPosition.
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.config.Config;
@@ -23,7 +22,6 @@ public class DefaultOpMode extends LinearOpMode {
     Drivetrain drivetrain;
     Scooper scooper;
     Elevator elevator;
-    //DcMotor elevatorLeft;
 
     ControllerManager controllerManager;
     ElapsedTime timer; // The timer has no real significance other than showing the time

@@ -12,16 +12,16 @@ public class Config {
     //-- DRIVETRAIN SETTINGS--//
 
     /*
-    * strafe dead zone: is the percentage the stick needs to move left
-    * or right before the change takes effect. eg. 0.3, robot only moves
-    * after the sticks is 30% to left or right.
-    *
-    * slow motion multiplier: is applied to the global speed multiplier
-    * when the user hold the slow motion button
-    *
-    * global speed multiplier: is the maximum power the drivetrain can use
-    * at all times
-    */
+     * strafe dead zone: is the percentage the stick needs to move left
+     * or right before the change takes effect. eg. 0.3, robot only moves
+     * after the sticks is 30% to left or right.
+     *
+     * slow motion multiplier: is applied to the global speed multiplier
+     * when the user hold the slow motion button
+     *
+     * global speed multiplier: is the maximum power the drivetrain can use
+     * at all times
+     */
     public final static double STRAFE_DEADZONE = 0.3;
     public final static double SLOMO_SPEED_MULTIPLIER = 0.3;
     public final static double GLOBAL_SPEED_MULTIPLIER = 0.8; // max 1 min 0
@@ -44,23 +44,23 @@ public class Config {
     //-- SCOOPER SETTINGS --//
 
     /*
-    * intake position: refers to the encoder ticks to get to the intake
-    * position. If you want to go further increase else decrease
-    *
-    * release position: will always be zero but I kept it for consistency
-    *
-    * max and min power: The maximum and minimum power given to the motors
-    * during movement.
-    */
-    public final static int ARM_INTAKE_POS = 800;
+     * intake position: refers to the encoder ticks to get to the intake
+     * position. If you want to go further increase else decrease
+     *
+     * release position: will always be zero but I kept it for consistency
+     *
+     * max and min power: The maximum and minimum power given to the motors
+     * during movement.
+     */
+    public final static int ARM_INTAKE_POS = 1350;
     public final static int ARM_RELEASE_POS = 0;
     public final static double ARM_MAX_POWER = 0.5;
     public final static double ARM_MIN_POWER = 0.2;
 
     /*
-    * The position for the wrist for intake and release
-    * Ranges from 0 (full left) to 1 (full right)
-    */
+     * The position for the wrist for intake and release
+     * Ranges from 0 (full left) to 1 (full right)
+     */
     public final static double WRIST_INTAKE_POS = 0;
     public final static double WRIST_RELASE_POS = 0.35;
 
@@ -68,34 +68,45 @@ public class Config {
     //-- ELEVATOR SETTINGS --//
 
     /*
-    * elevator high, mid, low refers to the tick encoders to reach the
-    * high, mid baskets or intake. The higher the value the further the
-    * motor travels
-    */
-    public final static int ELEVATOR_HIGH = 500;
-    public final static int ELEVATOR_MID = 250;
+     * elevator high, mid, low refers to the tick encoders to reach the
+     * high, mid baskets or intake. The higher the value the further the
+     * motor travels
+     */
+    public final static int ELEVATOR_HIGH = 3650;
+    public final static int ELEVATOR_MID = 2000;
     public final static int ELEVATOR_LOW = 0;
+
+    /*
+    * the power the elevator motors will use
+    */
+    public final static double ELEVATOR_POWER = 0.8;
+    /*
+    * the position of the tray servo, currently is has a 5-turn
+    * goBilda. The servo input ranges from 0 to 1;
+    */
+    public final static double TRAY_INTAKE_POS = 0.14;
+    public final static double TRAY_RELEASE_POS = 0.17;
 
     //-- AUTONOMOUS SETTINGS --//
 
     /*
-    * drive my encoder max/min power: the max and min power that will be used during
-    * travel. The robot follow a sinusoidal power curve when moving with its peak at
-    * max power and min at min power. Refer to Drivetrain for power curves.
-    */
+     * drive my encoder max/min power: the max and min power that will be used during
+     * travel. The robot follow a sinusoidal power curve when moving with its peak at
+     * max power and min at min power. Refer to Drivetrain for power curves.
+     */
     public final static double DRIVE_BY_ENCODER_MAX_POWER = 0.6;
     public final static double DRIVE_BY_ENCODER_MIN_POWER = 0.1;
 
     // ---> setHeading() settings
     /*
-    *  max and min power: follows the same idea as the max/min by by encoder power.
-    *  angle tolerance (in degrees): the window where the robot is willing to stop
-    *  from its target. If this were zero then the robot could enter an infinite loop
-    *  of overshooting.
-    *  kp_constant: I don't know how this works exactly but the important thing is that
-    *  the higher the value the more assertive, if too assertive robot could enter infinite
-    *  loop of overshooting.
-    */
+     *  max and min power: follows the same idea as the max/min by by encoder power.
+     *  angle tolerance (in degrees): the window where the robot is willing to stop
+     *  from its target. If this were zero then the robot could enter an infinite loop
+     *  of overshooting.
+     *  kp_constant: I don't know how this works exactly but the important thing is that
+     *  the higher the value the more assertive, if too assertive robot could enter infinite
+     *  loop of overshooting.
+     */
     public final static double MAX_TURN_POWER = 0.5;
     public final static double MIN_TURN_POWER = 0.08;
     public final static double ANGLE_TOLERANCE = 0.1;

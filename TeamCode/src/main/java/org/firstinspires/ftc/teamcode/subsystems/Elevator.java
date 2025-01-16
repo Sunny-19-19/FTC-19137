@@ -27,9 +27,9 @@ public class Elevator {
         elevatorRight = hardwareMap.get(DcMotor.class, "elevatorRight");
         elevatorServo = hardwareMap.get(Servo.class, "elevatorServo");
 
-        elevatorLeft.setDirection(DcMotor.Direction.REVERSE);
+        elevatorLeft.setDirection(DcMotor.Direction.FORWARD);
         elevatorRight.setDirection(DcMotor.Direction.REVERSE);
-        elevatorServo.setDirection(Servo.Direction.FORWARD);
+        elevatorServo.setDirection(Servo.Direction.REVERSE);
 
         elevatorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         elevatorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -46,8 +46,8 @@ public class Elevator {
         elevatorLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         elevatorRight.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        elevatorLeft.setPower(0.8);
-        elevatorRight.setPower(0.8);
+        elevatorLeft.setPower(Config.ELEVATOR_POWER);
+        elevatorRight.setPower(Config.ELEVATOR_POWER);
     }
 
     public void setElevatorPosition(ElevatorPosition epos) {
@@ -76,16 +76,24 @@ public class Elevator {
     public void setTrayPosition(TrayPosition tpos) {
         switch (tpos) {
             case TRAY_INTAKE: {
-                elevatorServo.setPosition(0);
+                elevatorServo.setPosition(Config.TRAY_INTAKE_POS);
                 currentTrayPosition = TRAY_INTAKE;
                 break;
             }
             case TRAY_RELEASE: {
-                elevatorServo.setPosition(1);
+                elevatorServo.setPosition(Config.TRAY_RELEASE_POS);
                 currentTrayPosition = TRAY_RELEASE;
                 break;
             }
         }
+    }
+
+    public TrayPosition getTrayPosition(){
+        return currentTrayPosition;
+    }
+
+    public ElevatorPosition getCurrentElevatorPosition(){
+        return currentElevatorPosition;
     }
 
     public void addElevatorTelemetry(Telemetry telemetry)
