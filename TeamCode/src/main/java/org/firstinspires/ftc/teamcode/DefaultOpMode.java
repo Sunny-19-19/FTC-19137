@@ -24,7 +24,6 @@ public class DefaultOpMode extends LinearOpMode {
     Drivetrain drivetrain;
     Scooper scooper;
     Elevator elevator;
-    String test = "Jackson Demo";
 
 
     // vision
