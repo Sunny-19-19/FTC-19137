@@ -25,8 +25,7 @@ public class DefaultOpMode extends LinearOpMode {
     Scooper scooper;
     Elevator elevator;
     String test = "Jackson Demo";
-    //TODO:
-    //FIXME:
+
 
     // vision
     ColorDetectionPipeline pipeline;
