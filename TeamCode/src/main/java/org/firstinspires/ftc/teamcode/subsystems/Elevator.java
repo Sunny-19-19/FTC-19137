@@ -85,6 +85,10 @@ public class Elevator {
                 currentTrayPosition = TRAY_RELEASE;
                 break;
             }
+            case TRAY_INIT: {
+                elevatorServo.setPosition(Config.TRAY_INIT_POS);
+                currentTrayPosition = TRAY_INIT;
+            }
         }
     }
 
@@ -111,7 +115,8 @@ public class Elevator {
     public enum TrayPosition
     {
         TRAY_INTAKE,
-        TRAY_RELEASE
+        TRAY_RELEASE,
+        TRAY_INIT
     }
 
     // ⭐10/10

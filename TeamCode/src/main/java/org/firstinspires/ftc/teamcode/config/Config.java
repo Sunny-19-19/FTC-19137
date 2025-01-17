@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.config;
 
+import org.opencv.core.Point;
+import org.opencv.core.Rect;
 import org.opencv.core.Scalar;
 
 /*
@@ -52,10 +54,12 @@ public class Config {
      * max and min power: The maximum and minimum power given to the motors
      * during movement.
      */
-    public final static int ARM_INTAKE_POS = 1350;
-    public final static int ARM_RELEASE_POS = 0;
+    public final static int ARM_INTAKE_POS = 1250;
+    public final static int ARM_RELEASE_POS = 100;
+    public final static int ARM_ELEVATOR_MOVING_POS = 400;
     public final static double ARM_MAX_POWER = 0.5;
     public final static double ARM_MIN_POWER = 0.2;
+
 
     /*
      * The position for the wrist for intake and release
@@ -72,23 +76,25 @@ public class Config {
      * high, mid baskets or intake. The higher the value the further the
      * motor travels
      */
-    public final static int ELEVATOR_HIGH = 3650;
+    public final static int ELEVATOR_HIGH = 4400;
     public final static int ELEVATOR_MID = 2000;
-    public final static int ELEVATOR_LOW = 0;
+    public final static int ELEVATOR_LOW = 40;
+    // Elevator Low is a little more than zero because else due to the
+    // belt tension the robot can never reach 0 making it overstress the motors
 
     /*
-    * the power the elevator motors will use
-    */
+     * the power the elevator motors will use
+     */
     public final static double ELEVATOR_POWER = 0.8;
     /*
-    * the position of the tray servo, currently is has a 5-turn
-    * goBilda. The servo input ranges from 0 to 1;
-    */
+     * the position of the tray servo, currently is has a 5-turn
+     * goBilda. The servo input ranges from 0 to 1;
+     */
     public final static double TRAY_INTAKE_POS = 0.14;
     public final static double TRAY_RELEASE_POS = 0.17;
+    public final static double TRAY_INIT_POS = 0.11;
 
     //-- AUTONOMOUS SETTINGS --//
-
     /*
      * drive my encoder max/min power: the max and min power that will be used during
      * travel. The robot follow a sinusoidal power curve when moving with its peak at
@@ -129,4 +135,7 @@ public class Config {
     public final static Scalar YEL_LOWER_HSV = new Scalar(0,0,0);
     public final static Scalar YEL_UPPER_HSV = new Scalar(0,0,0);
 
+    public final static Point TOP_LEFT_CORNER =	new Point(100, 100);
+    public final static Point BOTTOM_RIGHT_CORNER = new Point(200,200);
+    public final static Rect TARGET_AREA = new Rect(TOP_LEFT_CORNER, BOTTOM_RIGHT_CORNER);
 }

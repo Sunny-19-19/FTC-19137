@@ -71,9 +71,13 @@ public class Scooper {
                 lift.setTargetPosition(Config.ARM_RELEASE_POS);
                 lift.setMode(RUN_TO_POSITION);
                 wrist.setPosition(Config.WRIST_RELASE_POS);
-
                 armPosition = ARM_RELEASE;
+                break;
 
+            case ARM_ELEVATOR_MOVING:
+
+                lift.setTargetPosition(Config.ARM_ELEVATOR_MOVING_POS);
+                lift.setMode(RUN_TO_POSITION);
                 break;
         }
     }
@@ -132,6 +136,7 @@ public class Scooper {
 
     public enum ArmPosition{
         ARM_INTAKE,
-        ARM_RELEASE
+        ARM_RELEASE,
+        ARM_ELEVATOR_MOVING
     }
 }

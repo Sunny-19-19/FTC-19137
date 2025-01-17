@@ -70,14 +70,20 @@ public class ControllerManager {
     public boolean elevator_high(){
         return player1.dpad_up;
     }
-    public boolean elevator_mid() {return player1.dpad_right;}
+    //public boolean elevator_mid() {return player1.dpad_right;}
     public boolean elevator_low(){
         return player1.dpad_down;
     }
 
     // TRAY CONTROLS
-    public boolean tray_intake(){return player1.dpad_right;}
-    public boolean tray_release(){return player1.dpad_left;}
+    public boolean tray_intake(){
+        return player1.dpad_right;
+
+    }
+    public boolean tray_release(){
+        return player1.left_trigger > 0.2;
+
+    }
 
     // DRIVETRAIN CONTROLS
     public float drive(){
@@ -91,8 +97,8 @@ public class ControllerManager {
     }
 
     // MISC
-    public boolean slowMode(){
-        return player1.left_trigger > 0.2;
+    public boolean slowMode(){ //TODO: RE ENABLE THIS
+        return false; //player1.left_trigger > 0.2;
     }
     public boolean rawInput(){
         return player1.right_trigger > 0.2;

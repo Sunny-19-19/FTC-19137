@@ -14,6 +14,8 @@ import org.firstinspires.ftc.teamcode.config.ControllerManager;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Elevator;
 import org.firstinspires.ftc.teamcode.subsystems.Scooper;
+import org.firstinspires.ftc.teamcode.vision.ColorDetectionPipeline;
+import org.firstinspires.ftc.teamcode.vision.VisionManager;
 
 @TeleOp(name = "Default - OpMode")
 public class DefaultOpMode extends LinearOpMode {
@@ -23,22 +25,33 @@ public class DefaultOpMode extends LinearOpMode {
     Scooper scooper;
     Elevator elevator;
 
+    // vision
+    ColorDetectionPipeline pipeline;
+    VisionManager visionManager;
+
     ControllerManager controllerManager;
     ElapsedTime timer; // The timer has no real significance other than showing the time
 
     @Override
     public void runOpMode() throws InterruptedException {
 
-        // Initialize Objects
+        // Initialize Drivetrain
         drivetrain = new Drivetrain(hardwareMap);
         drivetrain.initOpMode();
 
+        // Initialize Elevator
         elevator = new Elevator(hardwareMap);
 
+        // Initialize Scooper
         scooper = new Scooper(hardwareMap);
 
+        // Initialize Controllers
         controllerManager = new ControllerManager(gamepad1, gamepad2);
         timer = new ElapsedTime();
+
+        // Initialize Vision
+        pipeline = new ColorDetectionPipeline(Config.BLUE_LOWER_HSV, Config.BLUE_UPPER_HSV);
+        visionManager = new VisionManager(hardwareMap, pipeline);
 
         // Strafe Dead Zone
         double strafeDeadZone = Config.STRAFE_DEADZONE;
@@ -60,11 +73,21 @@ public class DefaultOpMode extends LinearOpMode {
         // End game warning
         boolean endGameWarning = false;
 
-        //-- TELEMETRY --//
-        telemetry.addData("Hey Griffs, It's me, [ROBOT_NAME]", "");
-        telemetry.addData("Status", "Initialized");
-        telemetry.update();
+        // Make sure Tray is within 18x18x18 box
+        elevator.setTrayPosition(TRAY_INIT);
 
+        //-- TELEMETRY --//
+
+        // Keep updating telemetry while waiting for start (To check if the camera is working)
+        while(!isStarted() && !isStopRequested()){
+
+            telemetry.addData("Hey Griffs, It's me, [ROBOT_NAME]", "");
+            telemetry.addData("Status", "Initialized");
+            telemetry.update();
+
+            visionManager.addVisionTelemetry(telemetry);
+
+        }
 
         // Wait for the User to press Play in the DriverHub
         waitForStart();
@@ -74,6 +97,9 @@ public class DefaultOpMode extends LinearOpMode {
 
         // Rumble to indicate the controller is active
         controllerManager.opModeInitRumble();
+
+        // Set the tray to intake position
+        elevator.setTrayPosition(TRAY_INTAKE);
 
         // Begin the control loop
         while(opModeIsActive()){
@@ -118,7 +144,7 @@ public class DefaultOpMode extends LinearOpMode {
             if(controllerManager.slowMode() && controllerManager.rawInput()){
                 drive  = drive  * sloMoSpd;
                 strafe = strafe * sloMoSpd;
-                 drivetrain.drive(drive, strafe, turn);
+                drivetrain.drive(drive, strafe, turn);
             }
             else if(controllerManager.slowMode()){
                 drive  = drive  * sloMoSpd;
@@ -140,6 +166,7 @@ public class DefaultOpMode extends LinearOpMode {
             }
             if(controllerManager.arm_release()){
                 scooper.setArmPosition(ARM_RELEASE);
+                elevator.setTrayPosition(TRAY_INTAKE);
             }
 
 
@@ -161,14 +188,12 @@ public class DefaultOpMode extends LinearOpMode {
             if (controllerManager.elevator_high())
             {
                 elevator.setElevatorPosition(ELEVATOR_HIGH);
-            }
-            else if (controllerManager.elevator_mid())
-            {
-                elevator.setElevatorPosition(ELEVATOR_MID);
+                scooper.setArmPosition(ARM_ELEVATOR_MOVING);
             }
             else if (controllerManager.elevator_low())
             {
                 elevator.setElevatorPosition(ELEVATOR_LOW);
+                elevator.setTrayPosition(TRAY_INTAKE);
             }
 
             //-- TRAY --//
@@ -189,6 +214,7 @@ public class DefaultOpMode extends LinearOpMode {
             telemetry.addData("StrafeSmoothed ", strafeSmoothed);
             telemetry.addData("TurnSmoothed   ", turnSmoothed);
 
+            visionManager.addVisionTelemetry(telemetry);
             drivetrain.addGyroTelemetry(telemetry);
             scooper.addScooperTelemetry(telemetry);
             elevator.addElevatorTelemetry(telemetry);
