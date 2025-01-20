@@ -188,7 +188,7 @@ public class Drivetrain {
         final double maxTurnPower = Config.MAX_TURN_POWER; // Maximum power during turn
         final double minTurnPower = Config.MIN_TURN_POWER; // Minimum power to ensure movement
         final double tolerance =    Config.ANGLE_TOLERANCE; // Degrees within target to stop
-        final double kP =           Config.KP_CONSTANT; // Proportional control constant
+        final double kP =		 Config.KP_CONSTANT; // Proportional control constant
 
         // Set motors to RUN_WITHOUT_ENCODER for turning because
         // The system uses the IMU rather than the encoders

@@ -52,36 +52,36 @@ public class ControllerManager {
 
     // SPINNER CONTROLS
     public boolean spinner_intake(){
-        return player1.right_bumper;
+        return player2.right_bumper;
     }
     public boolean spinner_release(){
-        return player1.right_bumper;
+        return player2.right_bumper;
     }
 
     // ARM CONTROLS
     public boolean arm_intake(){
-        return player1.a;
+        return player2.a;
     }
     public boolean arm_release(){
-        return player1.y;
+        return player2.y;
     }
 
     // ELEVATOR CONTROLS
     public boolean elevator_high(){
-        return player1.dpad_up;
+        return player2.dpad_up;
     }
     //public boolean elevator_mid() {return player1.dpad_right;}
     public boolean elevator_low(){
-        return player1.dpad_down;
+        return player2.dpad_down;
     }
 
     // TRAY CONTROLS
     public boolean tray_intake(){
-        return player1.dpad_right;
+        return player2.dpad_right;
 
     }
     public boolean tray_release(){
-        return player1.left_trigger > 0.2;
+        return player2.left_trigger > 0.2;
 
     }
 

@@ -25,7 +25,6 @@ public class DefaultOpMode extends LinearOpMode {
     Scooper scooper;
     Elevator elevator;
 
-
     // vision
     ColorDetectionPipeline pipeline;
     VisionManager visionManager;

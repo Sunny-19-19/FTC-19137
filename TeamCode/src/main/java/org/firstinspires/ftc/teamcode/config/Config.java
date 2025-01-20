@@ -34,9 +34,9 @@ public class Config {
      *
      * DX and SCALE must add up to 1; do not modify scales
      */
-    public final static double DX_DRIVE  = 0.2;
-    public final static double DX_STRAFE = 0.1;
-    public final static double DX_TURN   = 0.2;
+    public final static double DX_DRIVE  = 0.3;
+    public final static double DX_STRAFE = 0.2;
+    public final static double DX_TURN   = 0.3;
 
     public final static double DX_DRIVE_SCALE  = 1 - DX_DRIVE;
     public final static double DX_STRAFE_SCALE = 1 - DX_STRAFE;
@@ -54,10 +54,10 @@ public class Config {
      * max and min power: The maximum and minimum power given to the motors
      * during movement.
      */
-    public final static int ARM_INTAKE_POS = 1250;
+    public final static int ARM_INTAKE_POS = 1330;
     public final static int ARM_RELEASE_POS = 100;
     public final static int ARM_ELEVATOR_MOVING_POS = 400;
-    public final static double ARM_MAX_POWER = 0.5;
+    public final static double ARM_MAX_POWER = 0.65;
     public final static double ARM_MIN_POWER = 0.2;
 
 
@@ -76,9 +76,9 @@ public class Config {
      * high, mid baskets or intake. The higher the value the further the
      * motor travels
      */
-    public final static int ELEVATOR_HIGH = 4400;
+    public final static int ELEVATOR_HIGH = 4350;
     public final static int ELEVATOR_MID = 2000;
-    public final static int ELEVATOR_LOW = 40;
+    public final static int ELEVATOR_LOW = 60;
     // Elevator Low is a little more than zero because else due to the
     // belt tension the robot can never reach 0 making it overstress the motors
 
@@ -90,9 +90,11 @@ public class Config {
      * the position of the tray servo, currently is has a 5-turn
      * goBilda. The servo input ranges from 0 to 1;
      */
-    public final static double TRAY_INTAKE_POS = 0.14;
-    public final static double TRAY_RELEASE_POS = 0.17;
-    public final static double TRAY_INIT_POS = 0.11;
+    public final static double TRAY_INTAKE_POS = 0.215;
+    public final static double TRAY_RELEASE_POS = 0.23;
+    public final static double TRAY_INIT_POS = 0.16;
+
+    // init: 0.16, release: 23
 
     //-- AUTONOMOUS SETTINGS --//
     /*
@@ -100,7 +102,7 @@ public class Config {
      * travel. The robot follow a sinusoidal power curve when moving with its peak at
      * max power and min at min power. Refer to Drivetrain for power curves.
      */
-    public final static double DRIVE_BY_ENCODER_MAX_POWER = 0.6;
+    public final static double DRIVE_BY_ENCODER_MAX_POWER = 0.7;
     public final static double DRIVE_BY_ENCODER_MIN_POWER = 0.1;
 
     // ---> setHeading() settings
@@ -113,9 +115,9 @@ public class Config {
      *  the higher the value the more assertive, if too assertive robot could enter infinite
      *  loop of overshooting.
      */
-    public final static double MAX_TURN_POWER = 0.5;
-    public final static double MIN_TURN_POWER = 0.08;
-    public final static double ANGLE_TOLERANCE = 0.1;
+    public final static double MAX_TURN_POWER = 0.6;
+    public final static double MIN_TURN_POWER = 0.15;
+    public final static double ANGLE_TOLERANCE = 0.2;
     public final static double KP_CONSTANT = 0.01;
 
     //-- VISION SETTINGS --//
