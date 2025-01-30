@@ -37,8 +37,8 @@ public class Elevator {
         elevatorLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         elevatorRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        elevatorLeft.setTargetPosition(Config.ELEVATOR_LOW);
-        elevatorRight.setTargetPosition(Config.ELEVATOR_LOW);
+        elevatorLeft.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
+        elevatorRight.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
 
         elevatorLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         elevatorRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -46,27 +46,27 @@ public class Elevator {
         elevatorLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
         elevatorRight.setMode(DcMotor.RunMode.RUN_TO_POSITION);
 
-        elevatorLeft.setPower(Config.ELEVATOR_POWER);
-        elevatorRight.setPower(Config.ELEVATOR_POWER);
+        elevatorLeft.setPower(Config.Elevator.ELEVATOR_POWER);
+        elevatorRight.setPower(Config.Elevator.ELEVATOR_POWER);
     }
 
     public void setElevatorPosition(ElevatorPosition epos) {
         switch (epos) {
             case ELEVATOR_LOW: {
-                elevatorLeft.setTargetPosition(Config.ELEVATOR_LOW);
-                elevatorRight.setTargetPosition(Config.ELEVATOR_LOW);
+                elevatorLeft.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
+                elevatorRight.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
                 currentElevatorPosition = ELEVATOR_LOW;
                 break;
             }
             case ELEVATOR_MID: {
-                elevatorLeft.setTargetPosition(Config.ELEVATOR_MID);
-                elevatorRight.setTargetPosition(Config.ELEVATOR_MID);
+                elevatorLeft.setTargetPosition(Config.Elevator.ELEVATOR_MID);
+                elevatorRight.setTargetPosition(Config.Elevator.ELEVATOR_MID);
                 currentElevatorPosition = ELEVATOR_MID;
                 break;
             }
             case ELEVATOR_HIGH: {
-                elevatorLeft.setTargetPosition(Config.ELEVATOR_HIGH);
-                elevatorRight.setTargetPosition(Config.ELEVATOR_HIGH);
+                elevatorLeft.setTargetPosition(Config.Elevator.ELEVATOR_HIGH);
+                elevatorRight.setTargetPosition(Config.Elevator.ELEVATOR_HIGH);
                 currentElevatorPosition = ELEVATOR_HIGH;
                 break;
             }
@@ -76,12 +76,12 @@ public class Elevator {
     public void setTrayPosition(TrayPosition tpos) {
         switch (tpos) {
             case TRAY_INTAKE: {
-                elevatorServo.setPosition(Config.TRAY_INTAKE_POS);
+                elevatorServo.setPosition(Config.Elevator.TRAY_INTAKE_POS);
                 currentTrayPosition = TRAY_INTAKE;
                 break;
             }
             case TRAY_RELEASE: {
-                elevatorServo.setPosition(Config.TRAY_RELEASE_POS);
+                elevatorServo.setPosition(Config.Elevator.TRAY_RELEASE_POS);
                 currentTrayPosition = TRAY_RELEASE;
                 break;
             }
@@ -114,5 +114,4 @@ public class Elevator {
         TRAY_RELEASE
     }
 
-    // ⭐10/10
 }

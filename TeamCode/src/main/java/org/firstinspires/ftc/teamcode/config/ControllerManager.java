@@ -51,11 +51,11 @@ public class ControllerManager {
 
 
     // SPINNER CONTROLS
-    public boolean spinner_intake(){
+    public boolean intake_close(){
         return player1.right_bumper;
     }
-    public boolean spinner_release(){
-        return player1.right_bumper;
+    public boolean intake_release(){
+        return player1.left_bumper;
     }
 
     // ARM CONTROLS
@@ -70,7 +70,7 @@ public class ControllerManager {
     public boolean elevator_high(){
         return player1.dpad_up;
     }
-    public boolean elevator_mid() {return player1.dpad_right;}
+    public boolean elevator_mid() {return false;}
     public boolean elevator_low(){
         return player1.dpad_down;
     }

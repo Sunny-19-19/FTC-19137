@@ -2,8 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.teamcode.subsystems.Elevator.ElevatorPosition.*;
 import static org.firstinspires.ftc.teamcode.subsystems.Elevator.TrayPosition.*;
-import static org.firstinspires.ftc.teamcode.subsystems.Scooper.ArmPosition.*;
-import static org.firstinspires.ftc.teamcode.subsystems.Scooper.SpinnerPosition.*;
+import static org.firstinspires.ftc.teamcode.subsystems.Intake.ArmPosition.*;
+import static org.firstinspires.ftc.teamcode.subsystems.Intake.ClawPosition.*;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -13,15 +13,21 @@ import org.firstinspires.ftc.teamcode.config.Config;
 import org.firstinspires.ftc.teamcode.config.ControllerManager;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.subsystems.Elevator;
-import org.firstinspires.ftc.teamcode.subsystems.Scooper;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.vision.ColorDetectionPipeline;
+import org.firstinspires.ftc.teamcode.vision.VisionManager;
 
 @TeleOp(name = "Default - OpMode")
 public class DefaultOpMode extends LinearOpMode {
 
     // Declare Objects and variables
     Drivetrain drivetrain;
-    Scooper scooper;
+    Intake intake;
     Elevator elevator;
+
+    // vision
+    ColorDetectionPipeline pipeline;
+    // VisionManager visionManager;
 
     ControllerManager controllerManager;
     ElapsedTime timer; // The timer has no real significance other than showing the time
@@ -29,42 +35,56 @@ public class DefaultOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
 
-        // Initialize Objects
+        // Initialize Drivetrain
         drivetrain = new Drivetrain(hardwareMap);
         drivetrain.initOpMode();
 
+        // Initialize Elevator
         elevator = new Elevator(hardwareMap);
 
-        scooper = new Scooper(hardwareMap);
+        // Initialize Scooper
+        intake = new Intake(hardwareMap);
 
+        // Initialize Controllers
         controllerManager = new ControllerManager(gamepad1, gamepad2);
         timer = new ElapsedTime();
 
+        // Initialize Vision
+        // pipeline = new ColorDetectionPipeline(Config.Vision.BLUE_LOWER_HSV, Config.Vision.BLUE_UPPER_HSV);
+        //visionManager = new VisionManager(hardwareMap, pipeline);
+
         // Strafe Dead Zone
-        double strafeDeadZone = Config.STRAFE_DEADZONE;
+        double strafeDeadZone = Config.Drivetrain.STRAFE_DEADZONE;
 
         // Drivetrain motion smoothing variables
-        double dxd = Config.DX_DRIVE;
-        double dxs = Config.DX_STRAFE;
-        double dxt = Config.DX_TURN;
-        double scaleDrive  = Config.DX_DRIVE_SCALE;
-        double scaleStrafe = Config.DX_STRAFE_SCALE;
-        double scaleTurn   = Config.DX_TURN_SCALE;
+        double dxd = Config.Drivetrain.DX_DRIVE;
+        double dxs = Config.Drivetrain.DX_STRAFE;
+        double dxt = Config.Drivetrain.DX_TURN;
+        double scaleDrive  = Config.Drivetrain.DX_DRIVE_SCALE;
+        double scaleStrafe = Config.Drivetrain.DX_STRAFE_SCALE;
+        double scaleTurn   = Config.Drivetrain.DX_TURN_SCALE;
 
         double driveSmoothed, strafeSmoothed, turnSmoothed;
         double drivePrev = 0, strafePrev = 0, turnPrev = 0;
 
         // Speed Multipliers
-        double sloMoSpd = Config.SLOMO_SPEED_MULTIPLIER;
+        double sloMoSpd = Config.Drivetrain.SLOW_SPEED_MULTIPLIER;
 
         // End game warning
         boolean endGameWarning = false;
 
         //-- TELEMETRY --//
-        telemetry.addData("Hey Griffs, It's me, [ROBOT_NAME]", "");
-        telemetry.addData("Status", "Initialized");
-        telemetry.update();
 
+        // Keep updating telemetry while waiting for start (To check if the camera is working)
+        while(!isStarted() && !isStopRequested()){
+
+            telemetry.addData("Hey Griffs, It's me, [ROBOT_NAME]", "");
+            telemetry.addData("Status", "Initialized");
+            telemetry.update();
+
+            // visionManager.addVisionTelemetry(telemetry);
+
+        }
 
         // Wait for the User to press Play in the DriverHub
         waitForStart();
@@ -118,7 +138,7 @@ public class DefaultOpMode extends LinearOpMode {
             if(controllerManager.slowMode() && controllerManager.rawInput()){
                 drive  = drive  * sloMoSpd;
                 strafe = strafe * sloMoSpd;
-                 drivetrain.drive(drive, strafe, turn);
+                drivetrain.drive(drive, strafe, turn);
             }
             else if(controllerManager.slowMode()){
                 drive  = drive  * sloMoSpd;
@@ -134,26 +154,24 @@ public class DefaultOpMode extends LinearOpMode {
             }
 
 
-            //-- SCOOPER ARM--//
+            //-- INTAKE ARM--//
             if(controllerManager.arm_intake()){
-                scooper.setArmPosition(ARM_INTAKE);
+                intake.setArmPosition(ARM_HOVER);
             }
             if(controllerManager.arm_release()){
-                scooper.setArmPosition(ARM_RELEASE);
+                intake.setArmPosition(ARM_RELEASE);
             }
 
 
-            //-- SCOOPER SPINNER --//
-            if(controllerManager.spinner_intake()){
-                if(scooper.getArmPosition() == ARM_INTAKE){
-                    scooper.setSpinnerPosition(SPINNER_INTAKE);
-                }
-                else{
-                    scooper.setSpinnerPosition(SPINNER_RELEASE);
-                }
+            //-- INTAKE CLAW --//
+            if(controllerManager.intake_close()){
+                intake.setArmPosition(ARM_INTAKE);
+                intake.setClawPosition(CLAW_CLOSE);
             }
-            else{
-                scooper.setSpinnerPosition(SPINNER_STOP);
+            if(controllerManager.intake_release()){
+                intake.setArmPosition(ARM_HOVER);
+                intake.setClawPosition(CLAW_OPEN);
+
             }
 
 
@@ -161,10 +179,7 @@ public class DefaultOpMode extends LinearOpMode {
             if (controllerManager.elevator_high())
             {
                 elevator.setElevatorPosition(ELEVATOR_HIGH);
-            }
-            else if (controllerManager.elevator_mid())
-            {
-                elevator.setElevatorPosition(ELEVATOR_MID);
+                intake.setArmPosition(ARM_ELEVATOR_MOVING);
             }
             else if (controllerManager.elevator_low())
             {
@@ -190,7 +205,7 @@ public class DefaultOpMode extends LinearOpMode {
             telemetry.addData("TurnSmoothed   ", turnSmoothed);
 
             drivetrain.addGyroTelemetry(telemetry);
-            scooper.addScooperTelemetry(telemetry);
+            intake.addIntakeTelemetry(telemetry);
             elevator.addElevatorTelemetry(telemetry);
 
             telemetry.update();
@@ -200,7 +215,6 @@ public class DefaultOpMode extends LinearOpMode {
                 controllerManager.endGameRumble();
                 endGameWarning = true;
             }
-
         }
     }
 }

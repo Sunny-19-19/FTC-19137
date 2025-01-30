@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.vision;
 
+import org.firstinspires.ftc.teamcode.config.Config;
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.core.MatOfPoint;
@@ -86,6 +87,9 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
             Point coordsOrigin = new Point(largestContourCenter.x - 20, largestContourCenter.y + 10);
             Imgproc.putText(input, coordinateText, coordsOrigin, Imgproc.FONT_HERSHEY_SIMPLEX, 0.5, textColor, 2);
 
+            // DEGUG: Draw Target Area
+            Imgproc.rectangle(input, Config.Vision.TARGET_AREA.tl(), Config.Vision.TARGET_AREA.br(), new Scalar(0, 255, 255), 2);
+
         } else {
             // If nothing detected return point to default;
             largestContourCenter = new Point(-1, -1);
@@ -113,5 +117,9 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
     public void setColorRange(Scalar lower, Scalar upper){
         this.lowerHSV = lower;
         this.upperHSV = upper;
+    }
+
+    public boolean isCenterInTargetArea(){
+        return Config.Vision.TARGET_AREA.contains(largestContourCenter);
     }
 }

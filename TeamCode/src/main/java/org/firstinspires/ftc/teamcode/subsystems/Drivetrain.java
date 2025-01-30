@@ -21,6 +21,7 @@ public class Drivetrain {
     private final DcMotor backRight;
     private final BNO055IMU imu; // Inertial Measurement Unit
 
+
     // LINEAR OP MODE
     // Used in autonomous so that the robot doesn't move
     // If the user has pressed STOP
@@ -67,9 +68,9 @@ public class Drivetrain {
     // Drive the drivetrain using power for each variable ranging from -1 to 1
     // Range function constrains a variable to a certain range. eg, Range.clip(2, -1, 1) returns 1.
     public void drive(double drive, double strafe, double turn){
-        drive  = drive  * Config.GLOBAL_SPEED_MULTIPLIER;
-        strafe = strafe * Config.GLOBAL_SPEED_MULTIPLIER;
-        turn   = turn   * Config.GLOBAL_SPEED_MULTIPLIER;
+        drive  = drive  * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
+        strafe = strafe * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
+        turn   = turn   * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
 
         // This is the standard mecanum wheels control system
         // DO NOT MODIFY
@@ -94,9 +95,9 @@ public class Drivetrain {
         drive = temp;
 
         // Apply the Config multipliers
-        drive  = drive  * Config.GLOBAL_SPEED_MULTIPLIER;
-        strafe = strafe * Config.GLOBAL_SPEED_MULTIPLIER;
-        turn   = turn   * Config.GLOBAL_SPEED_MULTIPLIER;
+        drive  = drive  * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
+        strafe = strafe * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
+        turn   = turn   * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
 
         // Standard mecanum drive calculations readme (1.2)
         frontLeft.setPower(Range.clip(drive + strafe + turn, -1, 1));
@@ -112,8 +113,8 @@ public class Drivetrain {
     public void driveByEncoder(double drive, double strafe, double turn) {
 
         // Apply Config multiplier
-        double maxPower = Config.DRIVE_BY_ENCODER_MAX_POWER;
-        double minPower = Config.DRIVE_BY_ENCODER_MIN_POWER;
+        double maxPower = Config.Autonomous.DRIVE_BY_ENCODER_MAX_POWER;
+        double minPower = Config.Autonomous.DRIVE_BY_ENCODER_MIN_POWER;
 
         // Convert inputs to encoder ticks
         drive = millisToTicks(drive);
@@ -131,7 +132,6 @@ public class Drivetrain {
 
         // Reset Encoders
         resetEncoders();
-        // TODO: Check why this is needed.
         setMode(RUN_TO_POSITION);
 
         // Set motor target positions after setting initial power
@@ -185,10 +185,10 @@ public class Drivetrain {
         targetAngle = normalizeAngle(targetAngle);
 
         // Define constants for turning
-        final double maxTurnPower = Config.MAX_TURN_POWER; // Maximum power during turn
-        final double minTurnPower = Config.MIN_TURN_POWER; // Minimum power to ensure movement
-        final double tolerance =    Config.ANGLE_TOLERANCE; // Degrees within target to stop
-        final double kP =           Config.KP_CONSTANT; // Proportional control constant
+        final double maxTurnPower = Config.Autonomous.MAX_TURN_POWER; // Maximum power during turn
+        final double minTurnPower = Config.Autonomous.MIN_TURN_POWER; // Minimum power to ensure movement
+        final double tolerance =    Config.Autonomous.ANGLE_TOLERANCE; // Degrees within target to stop
+        final double kP =		 Config.Autonomous.KP_CONSTANT; // Proportional control constant
 
         // Set motors to RUN_WITHOUT_ENCODER for turning because
         // The system uses the IMU rather than the encoders
@@ -322,4 +322,5 @@ public class Drivetrain {
         // I use a constant because it uses less CPU
         return (int)((millis)*(1.64572332501));
     }
+
 }
