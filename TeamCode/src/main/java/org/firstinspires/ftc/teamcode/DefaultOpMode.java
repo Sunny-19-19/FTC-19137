@@ -73,6 +73,12 @@ public class DefaultOpMode extends LinearOpMode {
         // End game warning
         boolean endGameWarning = false;
 
+        // Initial Setup
+        elevator.setTrayPosition(TRAY_INIT);
+        intake.setClawPosition(CLAW_CLOSE);
+        intake.setArmPosition(ARM_RELEASE);
+
+
         //-- TELEMETRY --//
 
         // Keep updating telemetry while waiting for start (To check if the camera is working)
@@ -88,6 +94,8 @@ public class DefaultOpMode extends LinearOpMode {
 
         // Wait for the User to press Play in the DriverHub
         waitForStart();
+
+        elevator.setTrayPosition(TRAY_INTAKE);
 
         // Start the Timer
         timer.startTime();
@@ -140,7 +148,7 @@ public class DefaultOpMode extends LinearOpMode {
                 strafe = strafe * sloMoSpd;
                 drivetrain.drive(drive, strafe, turn);
             }
-            else if(controllerManager.slowMode()){
+            else if(controllerManager.slowMode() || elevator.getCurrentElevatorPosition() != ELEVATOR_LOW){
                 drive  = drive  * sloMoSpd;
                 strafe = strafe * sloMoSpd;
                 turn   = turn   * sloMoSpd;
@@ -157,21 +165,23 @@ public class DefaultOpMode extends LinearOpMode {
             //-- INTAKE ARM--//
             if(controllerManager.arm_intake()){
                 intake.setArmPosition(ARM_HOVER);
+                intake.setClawPosition(CLAW_OPEN);
             }
             if(controllerManager.arm_release()){
+                intake.setClawPosition(CLAW_CLOSE);
                 intake.setArmPosition(ARM_RELEASE);
             }
 
 
             //-- INTAKE CLAW --//
             if(controllerManager.intake_close()){
-                intake.setArmPosition(ARM_INTAKE);
+                if(intake.getArmPosition() == ARM_HOVER){
+                    intake.setArmPosition(ARM_INTAKE);
+                }
                 intake.setClawPosition(CLAW_CLOSE);
             }
             if(controllerManager.intake_release()){
-                intake.setArmPosition(ARM_HOVER);
                 intake.setClawPosition(CLAW_OPEN);
-
             }
 
 

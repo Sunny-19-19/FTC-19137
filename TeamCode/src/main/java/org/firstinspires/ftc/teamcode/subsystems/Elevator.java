@@ -29,7 +29,7 @@ public class Elevator {
 
         elevatorLeft.setDirection(DcMotor.Direction.FORWARD);
         elevatorRight.setDirection(DcMotor.Direction.REVERSE);
-        elevatorServo.setDirection(Servo.Direction.REVERSE);
+        elevatorServo.setDirection(Servo.Direction.FORWARD);
 
         elevatorLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         elevatorRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -37,8 +37,8 @@ public class Elevator {
         elevatorLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         elevatorRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        elevatorLeft.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
-        elevatorRight.setTargetPosition(Config.Elevator.ELEVATOR_LOW);
+        elevatorLeft.setTargetPosition(0);
+        elevatorRight.setTargetPosition(0);
 
         elevatorLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         elevatorRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -86,7 +86,7 @@ public class Elevator {
                 break;
             }
             case TRAY_INIT: {
-                elevatorServo.setPosition(Config.TRAY_INIT_POS);
+                elevatorServo.setPosition(Config.Elevator.TRAY_INIT_POS);
                 currentTrayPosition = TRAY_INIT;
             }
         }
@@ -104,6 +104,17 @@ public class Elevator {
     {
         telemetry.addData("Elevator Position", currentElevatorPosition);
         telemetry.addData("Tray Position", currentTrayPosition);
+    }
+
+    public void resetEncoders(){
+        elevatorLeft.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        elevatorRight.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+
+        elevatorLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        elevatorRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        elevatorLeft.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+        elevatorRight.setMode(DcMotor.RunMode.RUN_TO_POSITION);
     }
 
     public enum ElevatorPosition

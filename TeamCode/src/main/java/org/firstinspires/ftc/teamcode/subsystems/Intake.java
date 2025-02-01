@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.qualcomm.robotcore.hardware.Servo.Direction.FORWARD;
-import static com.qualcomm.robotcore.hardware.Servo.Direction.REVERSE;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -33,7 +32,7 @@ public class Intake {
         // Setup the Servo's directions
         intakeWrist.setDirection(FORWARD);
         intakeClawLeft.setDirection(FORWARD);
-        intakeClawRight.setDirection(REVERSE);
+        intakeClawRight.setDirection(FORWARD);
 
         // Setup the Arm motor
         intakeArm.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -86,6 +85,14 @@ public class Intake {
     public void addIntakeTelemetry(Telemetry telemetry){
         telemetry.addData("Arm Position", armPosition);
         telemetry.addData("Claw Position", clawPosition);
+    }
+
+    public ArmPosition getArmPosition(){
+        return armPosition;
+    }
+
+    public ClawPosition getClawPosition(){
+        return clawPosition;
     }
 
     public enum ClawPosition{
