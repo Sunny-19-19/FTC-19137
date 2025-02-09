@@ -70,6 +70,12 @@ public class Elevator {
                 currentElevatorPosition = ELEVATOR_HIGH;
                 break;
             }
+            case ELEVATOR_ZERO:{
+                elevatorLeft.setTargetPosition(0);
+                elevatorRight.setTargetPosition(0);
+                currentElevatorPosition = ELEVATOR_ZERO;
+                break;
+            }
         }
     }
 
@@ -121,7 +127,8 @@ public class Elevator {
     {
         ELEVATOR_HIGH,
         ELEVATOR_MID,
-        ELEVATOR_LOW
+        ELEVATOR_LOW,
+        ELEVATOR_ZERO
     }
     public enum TrayPosition
     {

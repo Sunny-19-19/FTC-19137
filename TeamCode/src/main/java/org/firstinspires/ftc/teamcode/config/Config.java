@@ -14,7 +14,7 @@ public class Config {
     public static class Drivetrain{
 
         public final static double STRAFE_DEADZONE = 0.3;
-        public final static double SLOW_SPEED_MULTIPLIER = 0.3;
+        public final static double SLOW_SPEED_MULTIPLIER = 0.4;
         public final static double GLOBAL_SPEED_MULTIPLIER = 0.8;
 
         public final static double DX_DRIVE  = 0.2;
@@ -28,20 +28,20 @@ public class Config {
 
     public static class Intake{
 
-        public final static int ARM_INTAKE_POS = 1250;
+        public final static int ARM_INTAKE_POS = 1200;
         public final static int ARM_RELEASE_POS = 0;
         public final static int ARM_ELEVATOR_MOVING_POS = 400;
-        public final static int ARM_HOVER_POS = 1150;
+        public final static int ARM_HOVER_POS = 1000;
+        public final static int ARM_LOW_ASCENT = 500;
 
         public final static double ARM_MAX_POWER = 0.5;
         public final static double ARM_MIN_POWER = 0.2;
 
-        public final static double WRIST_INTAKE_POS = 0.8;
-        public final static double WRIST_RELEASE_POS = 0.3;
+        public final static double WRIST_INTAKE_POS = 1.0;
+        public final static double WRIST_RELEASE_POS = 0.4;
 
         public final static double CLAW_RIGHT_OPEN_POS = 0.53;
         public final static double CLAW_RIGHT_CLOSE_POS = 0.51;
-
 
         public final static double CLAW_LEFT_OPEN_POS = 0.4;
         public final static double CLAW_LEFT_CLOSE_POS = 0.6;
@@ -53,13 +53,13 @@ public class Config {
 
         public final static int ELEVATOR_HIGH = 4200;
         public final static int ELEVATOR_MID = 2000;
-        public final static int ELEVATOR_LOW = 50;
+        public final static int ELEVATOR_LOW = 100;
 
         public final static double ELEVATOR_POWER = 0.8;
 
-        public final static double TRAY_INTAKE_POS = 0.5;
-        public final static double TRAY_RELEASE_POS = 0.7;
-        public final static double TRAY_INIT_POS = 0.25;
+        public final static double TRAY_INTAKE_POS = 0.3;
+        public final static double TRAY_RELEASE_POS = 0.15;
+        public final static double TRAY_INIT_POS = 0;
     }
 
     public static class Autonomous{

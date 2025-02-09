@@ -52,32 +52,34 @@ public class ControllerManager {
 
     // SPINNER CONTROLS
     public boolean intake_close(){
-        return player1.right_bumper;
+        return player2.right_bumper;
     }
     public boolean intake_release(){
-        return player1.left_bumper;
+        return player2.left_bumper;
     }
 
     // ARM CONTROLS
     public boolean arm_intake(){
-        return player1.a;
+        return player2.a;
     }
     public boolean arm_release(){
-        return player1.y;
+        return player2.y;
     }
 
     // ELEVATOR CONTROLS
     public boolean elevator_high(){
-        return player1.dpad_up;
+        return player2.dpad_up;
     }
     public boolean elevator_mid() {return false;}
     public boolean elevator_low(){
-        return player1.dpad_down;
+        return player2.dpad_down;
     }
 
     // TRAY CONTROLS
-    public boolean tray_intake(){return player1.dpad_right;}
-    public boolean tray_release(){return player1.dpad_left;}
+    public boolean tray_intake(){
+        return player2.dpad_right;}
+    public boolean tray_release(){
+        return player2.dpad_left;}
 
     // DRIVETRAIN CONTROLS
     public float drive(){

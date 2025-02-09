@@ -95,15 +95,10 @@ public class ColorDetectionPipeline extends OpenCvPipeline {
             largestContourCenter = new Point(-1, -1);
         }
 
-        // Release all memory
-        blurred.release();
+        // Free Memory
         hsv.release();
         mask.release();
-        kernel.release();
         hierarchy.release();
-        for (MatOfPoint contour : contours) {
-            contour.release();
-        }
 
         return input;
     }

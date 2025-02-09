@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
-import static com.qualcomm.robotcore.hardware.Servo.Direction.FORWARD;
+import static com.qualcomm.robotcore.hardware.Servo.Direction.*;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -30,7 +30,7 @@ public class Intake {
         intakeClawRight = hardwareMap.get(Servo.class, "intakeClawRight");
 
         // Setup the Servo's directions
-        intakeWrist.setDirection(FORWARD);
+        intakeWrist.setDirection(REVERSE);
         intakeClawLeft.setDirection(FORWARD);
         intakeClawRight.setDirection(FORWARD);
 
@@ -60,6 +60,9 @@ public class Intake {
                 break;
             case ARM_ELEVATOR_MOVING:
                 intakeArm.setTargetPosition(Config.Intake.ARM_ELEVATOR_MOVING_POS);
+            case ARM_LOW_ASCENT:
+                intakeArm.setTargetPosition(Config.Intake.ARM_LOW_ASCENT);
+
         }
 
         intakeArm.setMode(DcMotor.RunMode.RUN_TO_POSITION);
@@ -104,7 +107,8 @@ public class Intake {
         ARM_INTAKE,
         ARM_RELEASE,
         ARM_HOVER,
-        ARM_ELEVATOR_MOVING
+        ARM_ELEVATOR_MOVING,
+        ARM_LOW_ASCENT
     }
 
 }

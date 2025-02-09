@@ -171,6 +171,9 @@ public class DefaultOpMode extends LinearOpMode {
                 intake.setClawPosition(CLAW_CLOSE);
                 intake.setArmPosition(ARM_RELEASE);
             }
+            if(gamepad2.left_stick_button){
+                intake.setArmPosition(ARM_LOW_ASCENT);
+            }
 
 
             //-- INTAKE CLAW --//
@@ -182,6 +185,10 @@ public class DefaultOpMode extends LinearOpMode {
             }
             if(controllerManager.intake_release()){
                 intake.setClawPosition(CLAW_OPEN);
+
+                if(intake.getArmPosition() == ARM_INTAKE){
+                    intake.setArmPosition(ARM_HOVER);
+                }
             }
 
 
@@ -194,6 +201,7 @@ public class DefaultOpMode extends LinearOpMode {
             else if (controllerManager.elevator_low())
             {
                 elevator.setElevatorPosition(ELEVATOR_LOW);
+                elevator.setTrayPosition(TRAY_INTAKE);
             }
 
             //-- TRAY --//
