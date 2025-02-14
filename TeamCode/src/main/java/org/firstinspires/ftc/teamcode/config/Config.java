@@ -24,6 +24,8 @@ public class Config {
         public final static double DX_STRAFE_SCALE = 1 - DX_STRAFE;
         public final static double DX_TURN_SCALE   = 1 - DX_TURN;
 
+        public final static double LATERAL_GAIN = 1.142;
+
     }
 
     public static class Intake{

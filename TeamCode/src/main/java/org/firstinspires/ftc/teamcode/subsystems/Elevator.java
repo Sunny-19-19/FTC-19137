@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.teamcode.subsystems.Elevator.ElevatorPositio
 import static org.firstinspires.ftc.teamcode.subsystems.Elevator.TrayPosition.*;
 
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -77,6 +78,7 @@ public class Elevator {
                 break;
             }
         }
+
     }
 
     public void setTrayPosition(TrayPosition tpos) {
@@ -98,12 +100,16 @@ public class Elevator {
         }
     }
 
-    public TrayPosition getTrayPosition(){
-        return currentTrayPosition;
+    public boolean isBusy(){
+        return elevatorLeft.isBusy() || elevatorRight.isBusy();
     }
 
-    public ElevatorPosition getCurrentElevatorPosition(){
+    public ElevatorPosition getElevatorPosition(){
         return currentElevatorPosition;
+    }
+
+    public TrayPosition getTrayPosition(){
+        return currentTrayPosition;
     }
 
     public void addElevatorTelemetry(Telemetry telemetry)

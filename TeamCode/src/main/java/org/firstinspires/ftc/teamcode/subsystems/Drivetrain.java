@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.*;
+import static org.firstinspires.ftc.teamcode.config.Config.Drivetrain.*;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -21,15 +22,25 @@ public class Drivetrain {
     private final DcMotor backRight;
     private final BNO055IMU imu; // Inertial Measurement Unit
 
-
     // LINEAR OP MODE
     // Used in autonomous so that the robot doesn't move
     // If the user has pressed STOP
     private LinearOpMode autonomousOpMode;
 
 
+    // IGNORE (For motion smoothing)
+    private boolean smoothMotion;
+    private boolean slowMotion;
+    private boolean fieldCentricControl;
+
+    double driveSmoothed, strafeSmoothed, turnSmoothed;
+    double drivePrev = 0, strafePrev = 0, turnPrev = 0;
+
+
+
     //  -- CONSTRUCTOR --  //
     public Drivetrain(HardwareMap hardwareMap) {
+
 
         // Assign each motor variable its respective Motor from the hardwareMap
         // Refer to the readme (1.1) for more info about the hardwareMap
@@ -59,51 +70,79 @@ public class Drivetrain {
         parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
         imu.initialize(parameters);
 
+        // Set motion adjustment
+        smoothMotion = false;
+        slowMotion = false;
+
         // Reset all the encoders in case any involuntary movement happened during setup.
         // readme (1.3)
         resetEncoders();
     }
 
-
     // Drive the drivetrain using power for each variable ranging from -1 to 1
     // Range function constrains a variable to a certain range. eg, Range.clip(2, -1, 1) returns 1.
     public void drive(double drive, double strafe, double turn){
-        drive  = drive  * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
-        strafe = strafe * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
-        turn   = turn   * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
+        drive  = drive  * GLOBAL_SPEED_MULTIPLIER;
+        strafe = strafe * GLOBAL_SPEED_MULTIPLIER;
+        turn   = turn   * GLOBAL_SPEED_MULTIPLIER;
+
+        if (strafe > -STRAFE_DEADZONE && strafe < STRAFE_DEADZONE){
+            strafe = 0;  // If Strafe is between DeadZone nothing happens
+        }
+        else{
+            // Compact Version of: if strafe > 0 subtract deadZone else add deadZone
+            strafe = strafe > 0 ? strafe - STRAFE_DEADZONE : strafe + STRAFE_DEADZONE;
+        }
+
+        double fDrive  = drive;
+        double fStrafe = strafe;
+        double fTurn   = turn;
+
+        if(fieldCentricControl){
+            // Adjust the inputs for field-centric control
+            double heading = Math.toRadians(getHeading()); // Convert IMU angle to radians
+            double temp = drive * Math.cos(heading) - strafe * Math.sin(heading);
+            fStrafe = drive * Math.sin(heading) + strafe * Math.cos(heading);
+            fDrive = temp;
+        }
+
+
+        if(smoothMotion){
+            driveSmoothed = (drive  * DX_DRIVE)  + (drivePrev  * DX_DRIVE_SCALE);
+            strafeSmoothed =(strafe * DX_STRAFE) + (strafePrev * DX_STRAFE_SCALE);
+            turnSmoothed =  (turn   * DX_TURN)   + (turnPrev   * DX_TURN_SCALE);
+
+            drivePrev  = driveSmoothed;
+            strafePrev = strafeSmoothed;
+            turnPrev   = turnSmoothed;
+
+            fDrive = driveSmoothed;
+            fStrafe = strafeSmoothed;
+            fTurn = turnSmoothed;
+        }
+
+        if(slowMotion){
+            fDrive *= SLOW_SPEED_MULTIPLIER;
+            fStrafe *= SLOW_SPEED_MULTIPLIER;
+            fTurn *= SLOW_SPEED_MULTIPLIER;
+        }
+
+
+        // E-Brake (Stop if no input is received)
+        driveSmoothed  = drive  == 0 ? 0 : driveSmoothed;
+        strafeSmoothed = strafe == 0 ? 0 : strafeSmoothed;
+        turnSmoothed   = turn   == 0 ? 0 : turnSmoothed;
+
 
         // This is the standard mecanum wheels control system
         // DO NOT MODIFY
         // Refer to readme (1.2)
-        frontLeft. setPower(Range.clip(drive + strafe + turn, -1, 1));
-        frontRight.setPower(Range.clip(drive - strafe - turn, -1, 1));
-        backLeft.  setPower(Range.clip(drive - strafe + turn, -1, 1));
-        backRight. setPower(Range.clip(drive + strafe - turn, -1, 1));
-
-    }
+        frontLeft. setPower(Range.clip(fDrive + fStrafe + fTurn, -1, 1));
+        frontRight.setPower(Range.clip(fDrive - fStrafe - fTurn, -1, 1));
+        backLeft.  setPower(Range.clip(fDrive - fStrafe + fTurn, -1, 1));
+        backRight. setPower(Range.clip(fDrive + fStrafe - fTurn, -1, 1));
 
 
-    // This method makes the robot move relative to the driver's orientation.
-    // Make sure when the robot is initialized, the driver and the robot have
-    // the same orientation
-    public void driveOriented(double drive, double strafe, double turn) {
-
-        // Adjust the inputs for field-centric control
-        double heading = Math.toRadians(getHeading()); // Convert IMU angle to radians
-        double temp = drive * Math.cos(heading) - strafe * Math.sin(heading);
-        strafe = drive * Math.sin(heading) + strafe * Math.cos(heading);
-        drive = temp;
-
-        // Apply the Config multipliers
-        drive  = drive  * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
-        strafe = strafe * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
-        turn   = turn   * Config.Drivetrain.GLOBAL_SPEED_MULTIPLIER;
-
-        // Standard mecanum drive calculations readme (1.2)
-        frontLeft.setPower(Range.clip(drive + strafe + turn, -1, 1));
-        frontRight.setPower(Range.clip(drive - strafe - turn, -1, 1));
-        backLeft.setPower(Range.clip(drive - strafe + turn, -1, 1));
-        backRight.setPower(Range.clip(drive + strafe - turn, -1, 1));
     }
 
 
@@ -112,14 +151,17 @@ public class Drivetrain {
     // readme (1.4)
     public void driveByEncoder(double drive, double strafe, double turn) {
 
+
         // Apply Config multiplier
         double maxPower = Config.Autonomous.DRIVE_BY_ENCODER_MAX_POWER;
         double minPower = Config.Autonomous.DRIVE_BY_ENCODER_MIN_POWER;
+
 
         // Convert inputs to encoder ticks
         drive = millisToTicks(drive);
         strafe = millisToTicks(strafe);
         turn = millisToTicks(turn);
+
 
         // Calculate target positions (standard mecanum calculations)
         int targetFrontLeft = (int) (drive + strafe + turn);
@@ -127,12 +169,15 @@ public class Drivetrain {
         int targetBackLeft = (int) (drive - strafe + turn);
         int targetBackRight = (int) (drive + strafe - turn);
 
+
         // Set an initial low power to avoid start kick
         setPower(minPower);
+
 
         // Reset Encoders
         resetEncoders();
         setMode(RUN_TO_POSITION);
+
 
         // Set motor target positions after setting initial power
         frontLeft.setTargetPosition(targetFrontLeft);
@@ -140,7 +185,9 @@ public class Drivetrain {
         backLeft.setTargetPosition(targetBackLeft);
         backRight.setTargetPosition(targetBackRight);
 
+
         setMode(RUN_TO_POSITION);
+
 
         // Loop until progress reaches or exceeds 1.0 (100% progress)
         while (autonomousOpMode.opModeIsActive()) {
@@ -188,7 +235,7 @@ public class Drivetrain {
         final double maxTurnPower = Config.Autonomous.MAX_TURN_POWER; // Maximum power during turn
         final double minTurnPower = Config.Autonomous.MIN_TURN_POWER; // Minimum power to ensure movement
         final double tolerance =    Config.Autonomous.ANGLE_TOLERANCE; // Degrees within target to stop
-        final double kP =		 Config.Autonomous.KP_CONSTANT; // Proportional control constant
+        final double kP =       Config.Autonomous.KP_CONSTANT; // Proportional control constant
 
         // Set motors to RUN_WITHOUT_ENCODER for turning because
         // The system uses the IMU rather than the encoders
@@ -298,6 +345,21 @@ public class Drivetrain {
         backRight. setPower(Range.clip(power, -1,1));
     }
 
+    // Enable/Disable oriented drive
+    public void setFieldCentricControl(boolean active){
+        fieldCentricControl = active;
+    }
+
+    // Enable/Disable smooth motion
+    public void setSmoothMotion(boolean active){
+        smoothMotion = active;
+    }
+
+    // Enable/Disable slow motion
+    public void setSlowMotion(boolean active){
+        slowMotion = active;
+    }
+
     // Constrain the angle to -180 to 180
     private double normalizeAngle(double angle) {
         while (angle > 180) angle -= 360;
@@ -311,7 +373,7 @@ public class Drivetrain {
     }
 
     // Gets the heading, in Degrees
-    private double getHeading() {
+    public double getHeading() {
         return imu.getAngularOrientation().firstAngle;
     }
 

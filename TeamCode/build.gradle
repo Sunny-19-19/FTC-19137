@@ -25,4 +25,5 @@ android {
 
 dependencies {
     implementation project(':FtcRobotController')
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
 }

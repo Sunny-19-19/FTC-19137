@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunny's Configuration Wizard</title>
+    <link rel="stylesheet" href="config.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Sunny's Configuration Wizard</h1>
+    </div>
+</header>
+<div class="container">
+    <form>
+        <h2>Drivetrain</h2>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="strafe-deadzone">Strafe Deadzone</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('strafe-deadzone')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('strafe-deadzone')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="strafe-deadzone" name="strafe-deadzone" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="slow-speed-multiplier">Slow Speed Multiplier</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('slow-speed-multiplier')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('slow-speed-multiplier')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="slow-speed-multiplier" name="slow-speed-multiplier" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+
+
+        <h2>Intake</h2>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="arm-intake-pos">Arm Intake Position</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('arm-intake-pos')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('arm-intake-pos')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="arm-intake-pos" name="arm-intake-pos" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="arm-release-pos">Arm Release Position</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('arm-release-pos')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('arm-release-pos')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="arm-release-pos" name="arm-release-pos" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+
+
+        <h2>Elevator</h2>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="elevator-high">Elevator High</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('elevator-high')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('elevator-high')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="elevator-high" name="elevator-high" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="elevator-mid">Elevator Mid</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('elevator-mid')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('elevator-mid')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="elevator-mid" name="elevator-mid" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+
+
+        <h2>Autonomous</h2>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="drive-by-encoder-max-power">Drive By Encoder Max Power</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('drive-by-encoder-max-power')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('drive-by-encoder-max-power')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="drive-by-encoder-max-power" name="drive-by-encoder-max-power" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+        <div class="form-group">
+            <div class="input-container">
+                <label for="drive-by-encoder-min-power">Drive By Encoder Min Power</label>
+                <div class="action-buttons">
+                    <button type="button" class="run-button" onclick="runAction('drive-by-encoder-min-power')">Run</button>
+                    <button type="button" class="cancel-button" onclick="cancelAction('drive-by-encoder-min-power')">Cancel</button>
+                </div>
+            </div>
+            <input type="number" id="drive-by-encoder-min-power" name="drive-by-encoder-min-power" required class="input-field" onfocus="showButtons(this)" onblur="hideButtons(this)">
+        </div>
+    </form>
+</div>
+
+
+<script>
+    function showButtons(input) {
+        const formGroup = input.closest('.form-group');
+        const buttons = formGroup.querySelector('.action-buttons');
+        buttons.style.display = 'block';
+    }
+
+
+    function hideButtons(input) {
+        setTimeout(() => {
+            const formGroup = input.closest('.form-group');
+            const buttons = formGroup.querySelector('.action-buttons');
+            buttons.style.display = 'none';
+        }, 200);  // Delay hiding to allow button click events
+    }
+
+
+    function runAction(field) {
+        console.log('Running action for', field);
+        // Add your code to handle the "Run" action
+    }
+
+
+    function cancelAction(field) {
+        console.log('Cancelling action for', field);
+        // Add your code to handle the "Cancel" action
+    }
+</script>
+</body>
+</html>
+
