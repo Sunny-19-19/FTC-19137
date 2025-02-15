@@ -124,17 +124,31 @@
         }, 200);  // Delay hiding to allow button click events
     }
 
+    function sendAction(action, field, group) {
+      const fieldValue = document.getElementById(field).value;
+      const params = new URLSearchParams();
+      params.append("action", action);
+      params.append("field", field);
+      params.append("value", fieldValue);
+      params.append("group", group);
 
-    function runAction(field) {
-        console.log('Running action for', field);
-        // Add your code to handle the "Run" action
+      fetch("http://192.168.43.1:1919/", {
+        method: "POST",
+        body: params
+      })
+      .then(response => response.text())
+      .then(data => {
+        console.log("Response:", data);
+        // Optionally, update the page with returned data here.
+      })
+      .catch(error => console.error("Error:", error));
     }
 
+</script>
 
-    function cancelAction(field) {
-        console.log('Cancelling action for', field);
-        // Add your code to handle the "Cancel" action
-    }
+
+<script>
+
 </script>
 </body>
 </html>
