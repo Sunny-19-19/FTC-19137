@@ -15,7 +15,7 @@ public class Config {
 
         public final static double STRAFE_DEADZONE = 0.3;
         public final static double SLOW_SPEED_MULTIPLIER = 0.4;
-        public final static double GLOBAL_SPEED_MULTIPLIER = 0.8;
+        public final static double GLOBAL_SPEED_MULTIPLIER = .8;
 
         public final static double DX_DRIVE  = 0.2;
         public final static double DX_STRAFE = 0.1;
@@ -30,24 +30,32 @@ public class Config {
 
     public static class Intake{
 
-        public final static int ARM_INTAKE_POS = 1200;
+        public final static int ARM_INTAKE_POS = 1170;
         public final static int ARM_RELEASE_POS = 0;
-        public final static int ARM_ELEVATOR_MOVING_POS = 400;
-        public final static int ARM_HOVER_POS = 1000;
+        public final static int ARM_ELEVATOR_MOVING_POS = 300;
+        public final static int ARM_HOVER_POS = 1100;
         public final static int ARM_LOW_ASCENT = 500;
+        public final static int ARM_PUSH = 1800;
+        public final static int ARM_BACK_OUT = 800;
 
-        public final static double ARM_MAX_POWER = 0.5;
+        public final static double ARM_MAX_POWER = 0.8;
         public final static double ARM_MIN_POWER = 0.2;
 
-        public final static double WRIST_INTAKE_POS = 1.0;
-        public final static double WRIST_RELEASE_POS = 0.4;
+        public final static double WRIST_INTAKE_POS = 0.73;
+        public final static double WRIST_RELEASE_POS = 0.8;
+        public final static double WRIST_PUSH_POS = 0.83;
 
-        public final static double CLAW_RIGHT_OPEN_POS = 0.53;
-        public final static double CLAW_RIGHT_CLOSE_POS = 0.51;
+        public final static double CLAW_RIGHT_OPEN_POS = 0.3;
+        public final static double CLAW_RIGHT_CLOSE_POS = 0.52;
 
-        public final static double CLAW_LEFT_OPEN_POS = 0.4;
-        public final static double CLAW_LEFT_CLOSE_POS = 0.6;
+        public final static double CLAW_LEFT_OPEN_POS = 0.7;
+        public final static double CLAW_LEFT_CLOSE_POS = 0.48;
 
+        public final static double RADIUS_HORIZONTAL = 0.8;
+        public final static double RADIUS_VERTICAL = 0.45;
+
+        public final static double RADIUS_MAX = 0.5;
+        public final static double RADIUS_MIN = 0;
 
     }
 
@@ -55,18 +63,19 @@ public class Config {
 
         public final static int ELEVATOR_HIGH = 4200;
         public final static int ELEVATOR_MID = 2000;
-        public final static int ELEVATOR_LOW = 100;
+        public final static int ELEVATOR_LOW = 50;
+        public final static int ELEVATOR_ASCENT = 3400;
 
-        public final static double ELEVATOR_POWER = 0.8;
+        public final static double ELEVATOR_POWER = 1;
 
-        public final static double TRAY_INTAKE_POS = 0.3;
-        public final static double TRAY_RELEASE_POS = 0.15;
-        public final static double TRAY_INIT_POS = 0;
+        public final static double TRAY_INTAKE_POS = 0.47;
+        public final static double TRAY_RELEASE_POS = 0.65; // ++ to push back
+        public final static double TRAY_INIT_POS = 0.3;
     }
 
     public static class Autonomous{
 
-        public final static double DRIVE_BY_ENCODER_MAX_POWER = 0.6;
+        public final static double DRIVE_BY_ENCODER_MAX_POWER = 0.7;
         public final static double DRIVE_BY_ENCODER_MIN_POWER = 0.1;
 
         public final static double MAX_TURN_POWER = 0.6;

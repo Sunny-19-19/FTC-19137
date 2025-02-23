@@ -24,6 +24,10 @@ public class DefaultOpMode extends LinearOpMode {
     Intake intake;
     Elevator elevator;
 
+    boolean buttonState = false;
+    boolean actionToggle = true;
+    boolean isHanging = false;
+
     ControllerManager controllers;
     ElapsedTime timer; // The timer has no real significance other than showing the time
 
@@ -89,6 +93,13 @@ public class DefaultOpMode extends LinearOpMode {
             if(controllers.slowMode() || elevator.getElevatorPosition() == ELEVATOR_HIGH){
                 drivetrain.setSlowMotion(true);
             }
+            else{
+                drivetrain.setSlowMotion(false);
+            }
+
+            if(controllers.resetHeading()){
+                drivetrain.resetHeading();
+            }
 
             // Check if the user is holding raw input (no orientation)
             drivetrain.setFieldCentricControl(!controllers.rawInput());
@@ -98,20 +109,31 @@ public class DefaultOpMode extends LinearOpMode {
 
 
             //-- INTAKE ARM--//
+            if(controllers.arm_release()){
+                if( !buttonState){
+                    if(actionToggle){
+                        intake.setArmPosition(ARM_BACK_OUT);
+                    }
+                    else{
+                        intake.setArmPosition(ARM_RELEASE);
+                    }
+                    actionToggle = false;
+                }
+                buttonState = true;
+            }
+            else{
+                buttonState = false;
+            }
+
             if(controllers.arm_intake()){
                 intake.setArmPosition(ARM_HOVER);
                 intake.setClawPosition(CLAW_OPEN);
-            }
-            if(controllers.arm_release()){
-                intake.setClawPosition(CLAW_CLOSE);
-                intake.setArmPosition(ARM_RELEASE);
-            }
-            if(gamepad2.left_stick_button){
-                intake.setArmPosition(ARM_LOW_ASCENT);
+                actionToggle = true;
             }
 
 
             //-- INTAKE CLAW --//
+
             if(controllers.intake_close()){
                 if(intake.getArmPosition() == ARM_HOVER){
                     intake.setArmPosition(ARM_INTAKE);
@@ -132,6 +154,7 @@ public class DefaultOpMode extends LinearOpMode {
             {
                 elevator.setElevatorPosition(ELEVATOR_HIGH);
                 intake.setArmPosition(ARM_ELEVATOR_MOVING);
+                actionToggle = false;
             }
             else if (controllers.elevator_low())
             {
@@ -139,12 +162,41 @@ public class DefaultOpMode extends LinearOpMode {
                 elevator.setTrayPosition(TRAY_INTAKE);
             }
 
+
             //-- TRAY --//
-            if(controllers.tray_intake()){
-                elevator.setTrayPosition(TRAY_INTAKE);
+            if(!isHanging){
+                if(controllers.tray_release()){
+                    elevator.setTrayPosition(TRAY_RELEASE);
+                }
+                else{
+                    elevator.setTrayPosition(TRAY_INTAKE);
+                }
             }
-            else if(controllers.tray_release()){
-                elevator.setTrayPosition(TRAY_RELEASE);
+
+            //-- ASCENT --//
+            if(controllers.ascent_prepare()){
+                isHanging = true;
+                elevator.setElevatorPosition(ELEVATOR_MID);
+                elevator.setTrayPosition(TRAY_INIT);
+            }
+            if(controllers.ascent_execute()){
+                elevator.setElevatorPosition(ELEVATOR_LOW);
+                elevator.setTrayPosition(TRAY_INIT);
+                sleep(1000);
+                intake.setArmPosition(ARM_RELEASE);
+                sleep(100000);
+            }
+            if(gamepad1.a){
+                intake.setArmPosition(ARM_PUSH);
+            }
+
+
+            //-- SET INTAKE MODE --//
+            if(controllers.intake_mode_horizontal()){
+                intake.setIntakeMode(Intake.IntakeMode.HORIZONTAL);
+            }
+            if(controllers.intake_mode_vertical()){
+                intake.setIntakeMode(Intake.IntakeMode.VERTICAL);
             }
 
 

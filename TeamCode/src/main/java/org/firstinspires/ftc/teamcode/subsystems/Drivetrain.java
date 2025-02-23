@@ -21,6 +21,7 @@ public class Drivetrain {
     private final DcMotor backLeft;
     private final DcMotor backRight;
     private final BNO055IMU imu; // Inertial Measurement Unit
+    private double headingOffset = 0;
 
     // LINEAR OP MODE
     // Used in autonomous so that the robot doesn't move
@@ -235,7 +236,7 @@ public class Drivetrain {
         final double maxTurnPower = Config.Autonomous.MAX_TURN_POWER; // Maximum power during turn
         final double minTurnPower = Config.Autonomous.MIN_TURN_POWER; // Minimum power to ensure movement
         final double tolerance =    Config.Autonomous.ANGLE_TOLERANCE; // Degrees within target to stop
-        final double kP =       Config.Autonomous.KP_CONSTANT; // Proportional control constant
+        final double kP =	  Config.Autonomous.KP_CONSTANT; // Proportional control constant
 
         // Set motors to RUN_WITHOUT_ENCODER for turning because
         // The system uses the IMU rather than the encoders
@@ -325,6 +326,7 @@ public class Drivetrain {
         telemetry.addData("Heading", orientation.firstAngle);
         telemetry.addData("Roll",    orientation.secondAngle); // Hopefully always 0
         telemetry.addData("Pitch",   orientation.thirdAngle);  // Hopefully always 0
+        telemetry.addData("Offset",  headingOffset);
     }
 
     // Set the mode of the motors
@@ -360,6 +362,11 @@ public class Drivetrain {
         slowMotion = active;
     }
 
+    // Reset heading
+    public void resetHeading(){
+        headingOffset = imu.getAngularOrientation().firstAngle;
+    }
+
     // Constrain the angle to -180 to 180
     private double normalizeAngle(double angle) {
         while (angle > 180) angle -= 360;
@@ -374,7 +381,7 @@ public class Drivetrain {
 
     // Gets the heading, in Degrees
     public double getHeading() {
-        return imu.getAngularOrientation().firstAngle;
+        return imu.getAngularOrientation().firstAngle - headingOffset;
     }
 
     // Converts millimeters to encoder ticks, readme (1.6)

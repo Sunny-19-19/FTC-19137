@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.sunnyindustries.util;
+package org.firstinspires.ftc.teamcode.util;
 
 public class ParallelMotion {
 
